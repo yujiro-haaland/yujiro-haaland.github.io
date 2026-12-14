@@ -104,11 +104,11 @@ p{font-size:15px;max-width:39ch}
 </header>
 <main>
 <section class="hero" aria-label="Featured games">
-<img src="tidelight.webp" alt="" fetchpriority="high">
+<img src="blackwater.webp" alt="" fetchpriority="high">
 <div class="copy">
 <div class="label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 0 3.6 7.6L24 9l-6 6 1.4 8.5-7.4-4-7.4 4L6 15 0 9l8.4-1.4Z"/></svg>Featured game</div>
-<div aria-live="polite" aria-atomic="true"><h2>Tidelight</h2><p>Sweep your lighthouse beam across the rocks and guide boats home before the storm hits.</p></div>
-<a class="play" href="tidelight/" target="_blank" rel="noopener"><svg viewBox="0 0 18 20" aria-hidden="true"><path d="M2 3Q2 0 5 2L17 9Q18 10 17 11L5 18Q2 20 2 17Z"/></svg>Play now</a>
+<div aria-live="polite" aria-atomic="true"><h2>Blackwater</h2><p>Steer Kestrel through the storm. Follow the buoy lights past the reefs to Palm Cay.</p></div>
+<a class="play" href="https://yujiro-haaland.github.io/blackwater/" target="_blank" rel="noopener"><svg viewBox="0 0 18 20" aria-hidden="true"><path d="M2 3Q2 0 5 2L17 9Q18 10 17 11L5 18Q2 20 2 17Z"/></svg>Play now</a>
 </div>
 <div class="dots"></div>
 <div class="controls">
@@ -125,10 +125,6 @@ p{font-size:15px;max-width:39ch}
 <div class="catalog">
 <a class="game" href="https://yujiro-haaland.github.io/blackwater/" target="_blank" rel="noopener" data-description="Steer Kestrel through the storm. Follow the buoy lights past the reefs to Palm Cay.">
 <img src="blackwater.webp" alt=""><div class="info"><div><h3>Blackwater</h3><small>Boating simulation</small></div></div></a>
-<a class="game" href="ember-drift/" target="_blank" rel="noopener" data-description="Catch sparks to keep your paper lantern lit as you drift past the pines and into the stars.">
-<img src="ember-drift.webp" alt=""><div class="info"><div><h3>Ember Drift</h3><small>Arcade · Early preview</small></div></div></a>
-<a class="game" href="tidelight/" target="_blank" rel="noopener">
-<img src="tidelight.webp" alt=""><div class="info"><div><h3>Tidelight</h3><small>Strategy · Early preview</small></div></div></a>
 </div>
 </section>
 </main>
@@ -158,6 +154,7 @@ function show(index) {
   dots.forEach((dot,i) => dot.setAttribute('aria-current', i === current));
 }
 show(0);
+if (slides.length < 2) find('.controls').style.display = find('.dots').style.display = 'none';
 find('.controls button').onclick = () => show(current - 1);
 find('.controls button:last-child').onclick = () => show(current + 1);
 find('.shuffle').onclick = () => games[Math.floor(Math.random() * games.length)].click();
