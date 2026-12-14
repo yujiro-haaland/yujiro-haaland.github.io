@@ -30,11 +30,15 @@ kbd{border:1px solid #ffffff44;border-radius:5px;padding:1px 6px;font:inherit;co
 .rec{color:#ffe19b;font:.85rem monospace;letter-spacing:.1em;min-height:1.2em;margin-bottom:18px}
 .banner{position:fixed;top:24%;left:0;right:0;text-align:center;font:bold clamp(1.7rem,6vw,2.8rem) Arial;letter-spacing:-.04em;opacity:0;transition:opacity .7s;pointer-events:none;text-shadow:0 2px 24px #000}
 .banner.show{opacity:1}.banner small{display:block;margin-bottom:6px}
+.tools{display:flex;gap:8px;justify-content:flex-end;margin-top:10px;pointer-events:auto}
+.tb{font:.72rem monospace;letter-spacing:.08em;text-transform:uppercase;color:#d8d6e2;background:#080911aa;border:1px solid #ffffff33;border-radius:20px;padding:7px 12px;cursor:pointer;touch-action:manipulation}
+.tb:hover{color:#ff7959;border-color:#ff795988}
+@media (hover:none){.kh{display:none}}
 </style>
 <canvas id="c" aria-label="Ember Drift game"></canvas>
 <div class="hud" id="hud" hidden>
  <div>Altitude<b id="alt">0 m</b><div class="meter" id="meter"><i id="flame"></i></div></div>
- <div class="right">Best<b id="best">0 m</b><span id="mute">Sound on · M</span></div>
+ <div class="right">Best<b id="best">0 m</b><div class="tools"><button class="tb" id="mute" aria-label="Toggle sound">Sound on</button><button class="tb" id="pz" aria-label="Pause">❚❚<span class="kh"> · P</span></button></div></div>
 </div>
 <div class="banner" id="banner"><small>Now entering</small><span id="bname"></span></div>
 <div class="panel" id="menu"><div class="card">
@@ -116,7 +120,7 @@ addEventListener('keydown',e=>{
  const k=e.key.toLowerCase()
  if(['arrowleft','arrowright','arrowup','arrowdown',' '].includes(k))e.preventDefault()
  keys[k]=true
- if(k=='m'){muted=!muted;localStorage.setItem('emberdrift-muted',muted?'1':'0');updMute()}
+ if(k=='m')toggleMute()
  if(state=='menu'&&(k==' '||k=='enter'))start()
  else if(state=='over'&&(k==' '||k=='enter')&&clock-overAt>.6)start()
  else if((k=='p'||k=='escape')&&state=='play')pause()
@@ -138,7 +142,10 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&state=='pl
 
 // ---------- ui ----------
 const show=(id,v)=>{$(id).hidden=!v}
-function updMute(){$('mute').textContent=(muted?'Sound off':'Sound on')+' · M'}
+function updMute(){$('mute').innerHTML=(muted?'Sound off':'Sound on')+'<span class="kh"> · M</span>'}
+function toggleMute(){muted=!muted;try{localStorage.setItem('emberdrift-muted',muted?'1':'0')}catch(e){}updMute()}
+$('mute').onclick=e=>{toggleMute();e.currentTarget.blur()}
+$('pz').onclick=e=>{e.currentTarget.blur();if(state=='play')pause()}
 updMute()
 $('best').textContent=Math.floor(best)+' m'
 function start(){
