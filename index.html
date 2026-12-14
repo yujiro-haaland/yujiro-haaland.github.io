@@ -1,20 +1,171 @@
-<!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Yujiro Haaland • Game & Creative Developer</title>
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yujiro Haaland’s Game Library</title>
+<meta name="theme-color" content="#0b0b12">
 <style>
-*{box-sizing:border-box}html{scroll-behavior:smooth;--red:#ff7959;background:#080911;color:#faf8f4;font:100% Arial,sans-serif}body{margin:0}a{color:inherit;text-decoration:none}a:hover,em{color:var(--red)}em{font-style:normal}header,section,footer{padding-inline:7vw}header{position:absolute;top:0;width:100%;display:flex;justify-content:space-between;align-items:center;height:90px;z-index:2}nav{display:flex;gap:3vw;font-size:.95rem}.logo{font:bold italic 2rem Arial;letter-spacing:-.12em}#home{min-height:max(660px,100svh);position:relative;display:flex;align-items:center;isolation:isolate}canvas,#home:after{position:absolute;inset:0;width:100%;height:100%;z-index:-2}#home:after{content:'';background:linear-gradient(0deg,#080911,transparent 15%),linear-gradient(90deg,#080911cc,transparent 65%);z-index:-1;pointer-events:none}
-h1,h2,h3,p{margin:0}h1{font-size:clamp(5rem,10vw,11rem);line-height:.87;letter-spacing:-.085em;margin:24px 0 42px -.055em}small,time{font: .89rem monospace;letter-spacing:.09em;color:var(--red);text-transform:uppercase}.btn{display:inline-flex;align-items:center;gap:12px;padding:16px 25px;background:var(--red);color:#110e11;font-weight:bold;border-radius:32px;transition:.25s}.btn:hover{background:#fff;color:black;transform:translateY(-3px)}.scroll{position:absolute;bottom:34px;font: .8rem monospace;letter-spacing:.14em;display:flex;align-items:center;gap:12px}.scroll i{width:17px;height:26px;border:1px solid;border-radius:12px;text-align:center}.scroll i:before{content:'';display:inline-block;background:var(--red);width:3px;height:7px;border-radius:3px}
-main,footer{max-width:1600px;margin:auto}main section,footer{padding-block:70px;border-top:1px solid #252536}h2{font-size:clamp(2.4rem,5vw,5rem);letter-spacing:-.065em;margin-bottom:32px}article,.split,.slots{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5vw}article{grid-template-columns:1.55fr 1fr}img{width:100%;border-radius:16px}p{font-size:1.15rem;line-height:1.6;color:#c3c4d2;max-width:57ch}h3{font-size:clamp(1.7rem,3vw,3rem);letter-spacing:-.05em;margin:14px 0}article p{margin-bottom:26px}.slots{gap:20px;margin-top:24px}.slots div{border:1px dashed #464455;border-radius:16px;padding:45px 10px;text-align:center;color:#bbbaca;background:repeating-linear-gradient(130deg,#ffffff03 0 1px,transparent 1px 9px)}.slots a{display:block;border:1px solid #ff795966;border-radius:16px;padding:34px;background:radial-gradient(circle at 88% 115%,#ff815950,transparent 58%),#11121d;transition:.25s}.slots a:hover{color:inherit;border-color:var(--red);transform:translateY(-3px)}.slots a h3{margin:12px 0}.slots a p{font-size:1.02rem;margin-bottom:24px}.split{align-items:start}.split h2{margin:0}footer{display:flex;justify-content:space-between}button{display:none}
-@media(max-width:760px){header{height:68px}button{display:block;color:white;background:none;border:1px solid #ffffff55;padding:9px 16px;border-radius:24px;font:inherit}nav{display:none}nav.open{display:grid;position:absolute;top:64px;right:6vw;background:#131421;padding:24px;gap:23px;border-radius:14px}#home{align-items:start;padding-top:115px}h1{font-size:min(19vw,6rem);margin:18px 0 26px}small{font-size:.77rem}#home:after{background:linear-gradient(0deg,#080911,transparent 14%)}article,.split{grid-template-columns:1fr;gap:24px}main section,footer{padding-block:45px}.slots{gap:10px;grid-template-columns:1fr}.slots div{padding:28px 4px}.slots a{padding:26px}footer{font-size:.9rem}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+*{box-sizing:border-box}
+:root{color-scheme:dark;--accent:#ff805f;--line:#ffffff21}
+body{margin:0 auto 60px;width:min(90%,1280px);background:#0b0b12;color:#fffaf6;font:16px Arial,sans-serif}
+a,button{color:inherit;text-decoration:none}
+button{cursor:pointer;background:none;border:0;padding:0;font:inherit}
+:focus-visible{outline:3px solid #ffcc80;outline-offset:3px}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+h1,h2,h3,p{margin:0}
+header,.row,.brand,.shuffle,.play,.label,.controls,.modes,.info,.dots{display:flex;align-items:center}
+header,.row,.info{justify-content:space-between}
+header{height:94px}
+.brand{gap:14px}
+.brand svg{width:44px;height:36px;color:var(--accent);fill:currentColor;stroke:none}
+h1{font-size:clamp(20px,2vw,28px);letter-spacing:-.05em}
+h1 span{color:var(--accent)}
+.shuffle,.controls button,.arrow{border:1px solid var(--line);border-radius:100px;background:#ffffff06}
+.shuffle{padding:12px 19px;font-size:14px;font-weight:bold;gap:10px}
+.shuffle svg{color:var(--accent)}
+.hero{position:relative;isolation:isolate;border-radius:24px;overflow:hidden;padding:clamp(30px,4.6vw,72px);min-height:clamp(410px,35vw,490px);display:flex;align-items:center;background:#171522}
+.hero img,.hero:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 29%;z-index:-2}
+.hero:before{content:"";z-index:-1;background:linear-gradient(90deg,#090917f5,#100d21bb 29%,transparent 68%),linear-gradient(0deg,#0706168c,transparent 35%)}
+.copy{padding-bottom:32px}
+.label{gap:9px;font:bold 12px monospace;text-transform:uppercase;letter-spacing:.14em;color:#ff9875}
+.label svg,.play svg{fill:currentColor;stroke:none;width:17px}
+.hero h2{font-size:clamp(58px,6.6vw,96px);letter-spacing:-.065em;line-height:1.05;margin:14px 0}
+p{color:#f0eaf1;line-height:1.55;font-size:clamp(16px,1.3vw,19px);max-width:39ch;text-wrap:pretty}
+.play{background:var(--accent);color:#160e10;gap:11px;width:fit-content;padding:16px 27px;border-radius:14px;font-weight:bold;margin-top:27px}
+.play:hover{background:#ffab87}
+.controls,.dots{position:absolute;bottom:25px;height:42px;gap:10px}
+.controls{right:28px}
+.controls button,.arrow,.modes button{width:42px;height:42px;display:grid;place-items:center}
+.controls button{background:#100e1b99;border-color:#ffffff50}
+.controls button:hover,.shuffle:hover,.modes button:hover{background:#373442}
+.dots{gap:8px}
+.dots button{height:36px;display:grid;place-items:center}
+.dots button:after{content:"";width:10px;height:10px;border-radius:8px;background:#ffffff70}
+.dots [aria-current=true]:after{width:31px;background:var(--accent)}
+.row{margin:42px 0 22px}
+.row h2{font-size:clamp(27px,2.4vw,36px);letter-spacing:-.045em}
+.modes{border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px}
+.modes button{width:38px;height:33px;border-radius:8px;color:#a6a4b2}
+.modes [aria-pressed=true]{color:var(--accent);background:#ff805f1f}
+.catalog{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.game{display:block;border-radius:17px}
+.game img{display:block;width:100%;aspect-ratio:1.86;object-fit:cover;border-radius:16px}
+.info{padding:17px 3px}
+h3{font-size:23px;letter-spacing:-.04em;margin-bottom:6px}
+small{font-size:14px;color:#b5b3c2}
+.game:hover .arrow{color:#100e14;background:var(--accent)}
+.game:hover h3{color:var(--accent)}
+.list{grid-template-columns:1fr;gap:14px}
+.list .game{display:flex;gap:20px;align-items:center}
+.list img{width:22%}
+.list .info{flex:1}
+@media(max-width:850px){
+.catalog{gap:15px}
+.hero:before{background:linear-gradient(90deg,#090917f5,#100d21ac 48%,transparent 90%)}
+p{max-width:32ch}
+h3{font-size:20px}
+.arrow{width:34px;height:34px}
+}
+@media(max-width:700px){
+header{height:78px}
+.brand{gap:9px}
+.brand svg{width:36px}
+h1{font-size:18px}
+h1 span{display:block}
+.shuffle{font-size:13px;padding:11px;gap:6px}
+.hero{min-height:455px;padding:0 22px 76px;align-items:end;border-radius:18px}
+.hero img{height:70%;object-position:74% center}
+.hero:before{background:linear-gradient(0deg,#100d20 32%,#100d20d9 44%,transparent 77%)}
+.copy{padding:0}
+.hero h2{font-size:clamp(38px,11vw,56px);margin:9px 0}
+p{font-size:15px;max-width:39ch}
+.play{padding:13px 22px;margin-top:18px}
+.controls,.dots{bottom:16px}
+.controls{right:18px}
+.catalog{grid-template-columns:1fr}
+.row{margin:30px 0 16px}
+.list .game{gap:10px}
+.list img{width:26%;aspect-ratio:1.25;border-radius:10px}
+.list h3{font-size:17px}
+.list small{font-size:12px}
+.list .info{padding:6px 0}
+}
+@media(max-width:370px){.shuffle{font-size:0;gap:0}.hero{padding-inline:16px}}
 </style>
-<header><a class="logo" href="#home" aria-label="Yujiro Haaland home">YH<em>.</em></a><button aria-expanded="false">Menu</button><nav><a href="#games">Games</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#updates">Dev log</a><a href="#contact">Contact</a></nav></header>
-<section id="home"><canvas aria-hidden="true"></canvas><div><small>Game &amp; Creative Developer</small><h1>Yujiro<br>Haaland<em>.</em></h1><a class="btn" href="#games"><svg width="23" height="20" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 4h10q3 0 4 5l1 6q0 5-6-1H8q-6 6-6 1l1-6q1-5 4-5Z"/><path d="M5 9h6M8 6v6M15 10h2M18 8h2"/></svg>Explore games</a></div><a class="scroll" href="#games"><i></i> SCROLL TO EXPLORE</a></section>
-<main><section id="games"><h2>Games<em>.</em></h2><article><a href="https://yujiro-haaland.github.io/blackwater/" target="_blank" rel="noopener noreferrer"><img src="blackwater.jpg" alt="Open Blackwater in a new tab"></a><div><small>Featured game · Browser</small><h3>Blackwater</h3><p>Take the wheel of Kestrel on a stormy crossing from Greyhaven to Palm Cay. Follow the buoy lights, dodge the reefs and bring her safely to the dock.</p><a class="btn" target="_blank" rel="noopener noreferrer" href="https://yujiro-haaland.github.io/blackwater/">Play in new tab</a></div></article>
-<h3 style="margin-top:64px">Upcoming games</h3><div class="slots"><a class="next" href="ember-drift/" target="_blank" rel="noopener"><small>Early preview · Browser</small><h3>Ember Drift</h3><p>Guide a paper lantern up through a valley at dusk. Catch drifting sparks to keep the flame alive, ride out the gusts and climb into the stars.</p><span class="btn">Play the preview</span></a><a class="next" href="tidelight/" target="_blank" rel="noopener"><small>Early preview · Browser</small><h3>Tidelight</h3><p>Keep a lighthouse as night falls over the harbour. Boats can only see the rocks while your beam is on them, so sweep the light between them and guide every one home.</p><span class="btn">Play the preview</span></a></div></section>
-<section class="split" id="projects"><h2>Other projects<em>.</em></h2><div><small>Creative coding</small><h3>Sunset terrain</h3><p>The landscape at the top of this page is a small 3D experiment. I built the ridges from a grid of points and drew the edges in the colors of the setting sun. Move your pointer or scroll to shift the view.</p><br><a href="#home"><u>View the landscape</u></a></div></section>
-<section class="split" id="about"><h2>About me<em>.</em></h2><p>I'm Yujiro Haaland, a 20-year-old game and creative developer studying computer science in Sweden. I like building places you can explore in a browser. My favorite part is getting the little details right, like the way a boat rolls as a wave passes underneath it.</p></section>
-<section class="split" id="updates"><h2>Dev log<em>.</em></h2><div><time datetime="2026-12-15">15 December 2026</time><h3>First look at Tidelight</h3><p>My second upcoming game puts you in a lighthouse at nightfall. The boats are blind in the dark, so you sweep the beam to show them the rocks and guide them into the harbour. It gets harder from dusk through low tide, fog and a storm. The early preview is playable now.</p><br><br><time datetime="2026-12-15">15 December 2026</time><h3>First look at Ember Drift</h3><p>My next game is a paper lantern that rises on the heat of its own flame. Catch sparks to keep it burning, slip between pine branches and cliff ledges, and watch for gusts, rain clouds and falling comets on the way up. The early preview is playable now.</p><br><br><time datetime="2026-12-14">14 December 2026</time><h3>Blackwater reaches Palm Cay</h3><p>I extended the crossing to a tropical lagoon. The storm now clears as you approach the island. Turn back toward Greyhaven and the rain comes back with you.</p></div></section>
-<section class="split" id="contact"><h2>Contact<em>.</em></h2><p>I'm keeping my contact details private for now. You can follow my work here in the <a href="#updates"><u>dev log</u></a>.</p></section></main>
-<footer>© Yujiro Haaland<a href="#home">Back to top</a></footer>
-<script src="terrain.js"></script></html>
+</head>
+<body>
+<header>
+<div class="brand">
+<svg viewBox="0 0 22 16" aria-hidden="true"><path fill-rule="evenodd" d="M3 1h5v1h6V1h5v2h1v3h1v4h1v4h-1v1h-4v-1h-1v-2H6v2H5v1H1v-1H0v-4h1V6h1V3h1zM5 5v2H3v2h2v2h2V9h2V7H7V5zm9 3v2h2V8zm3-3v2h2V5z"/></svg>
+<h1>Yujiro Haaland’s <span>Game Library</span></h1>
+</div>
+<button class="shuffle" aria-label="Surprise me" title="Play a random game"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-16 12 12)"><rect x="3" y="3" width="18" height="18" rx="4"/><path stroke-width="2.7" d="M8 8h0m8 0h0m-4 4h0m-4 4h0m8 0h0"/></g></svg>Surprise me</button>
+</header>
+<main>
+<section class="hero" aria-label="Featured games">
+<img src="tidelight.webp" alt="" fetchpriority="high">
+<div class="copy">
+<div class="label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 0 3.6 7.6L24 9l-6 6 1.4 8.5-7.4-4-7.4 4L6 15 0 9l8.4-1.4Z"/></svg>Featured game</div>
+<div aria-live="polite" aria-atomic="true"><h2>Tidelight</h2><p>Sweep your lighthouse beam across the rocks and guide boats home before the storm hits.</p></div>
+<a class="play" href="tidelight/" target="_blank" rel="noopener"><svg viewBox="0 0 18 20" aria-hidden="true"><path d="M2 3Q2 0 5 2L17 9Q18 10 17 11L5 18Q2 20 2 17Z"/></svg>Play now</a>
+</div>
+<div class="dots"></div>
+<div class="controls">
+<button aria-label="Previous game"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+<button aria-label="Next game"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+</div>
+</section>
+<section id="games">
+<div class="row"><h2>All games</h2>
+<div class="modes">
+<button aria-label="Grid view" aria-pressed="true"><svg viewBox="0 0 24 24" fill="currentColor" style="fill:currentColor;stroke:none"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/></svg></button>
+<button aria-label="List view" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 5h1m4 0h13M3 12h1m4 0h13M3 19h1m4 0h13"/></svg></button>
+</div></div>
+<div class="catalog">
+<a class="game" href="https://yujiro-haaland.github.io/blackwater/" target="_blank" rel="noopener" data-description="Steer Kestrel through the storm. Follow the buoy lights past the reefs to Palm Cay.">
+<img src="blackwater.webp" alt=""><div class="info"><div><h3>Blackwater</h3><small>Boating simulation</small></div></div></a>
+<a class="game" href="ember-drift/" target="_blank" rel="noopener" data-description="Catch sparks to keep your paper lantern lit as you drift past the pines and into the stars.">
+<img src="ember-drift.webp" alt=""><div class="info"><div><h3>Ember Drift</h3><small>Arcade · Early preview</small></div></div></a>
+<a class="game" href="tidelight/" target="_blank" rel="noopener">
+<img src="tidelight.webp" alt=""><div class="info"><div><h3>Tidelight</h3><small>Strategy · Early preview</small></div></div></a>
+</div>
+</section>
+</main>
+<script>
+const find = selector => document.querySelector(selector);
+const games = [...document.querySelectorAll('.game')];
+const first = games.find(game => game.href === find('.play').href);
+first.dataset.description = find('.copy p').textContent;
+const slides = [first, ...games.filter(game => game !== first)];
+let current = 0;
+const dots = slides.map((game, i) => {
+  game.querySelector('.info').insertAdjacentHTML('beforeend',
+    '<span class="arrow"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></span>');
+  const dot = document.createElement('button');
+  dot.ariaLabel = 'Feature ' + game.querySelector('h3').textContent;
+  dot.onclick = () => show(i);
+  find('.dots').append(dot);
+  return dot;
+});
+function show(index) {
+  current = (index + slides.length) % slides.length;
+  const game = slides[current];
+  find('.hero img').src = game.querySelector('img').src;
+  find('.copy h2').textContent = game.querySelector('h3').textContent;
+  find('.copy p').textContent = game.dataset.description;
+  find('.play').href = game.href;
+  dots.forEach((dot,i) => dot.setAttribute('aria-current', i === current));
+}
+show(0);
+find('.controls button').onclick = () => show(current - 1);
+find('.controls button:last-child').onclick = () => show(current + 1);
+find('.shuffle').onclick = () => games[Math.floor(Math.random() * games.length)].click();
+const modes = document.querySelectorAll('.modes button');
+modes.forEach((button,i) => button.onclick = () => {
+  find('.catalog').classList.toggle('list', i === 1);
+  modes.forEach(mode => mode.setAttribute('aria-pressed', mode === button));
+});
+</script>
+</body>
+</html>
