@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -25,8 +25,8 @@ h1 span{color:var(--accent)}
 .shuffle{padding:12px 19px;font-size:14px;font-weight:bold;gap:10px}
 .shuffle svg{color:var(--accent)}
 .hero{position:relative;isolation:isolate;border-radius:24px;overflow:hidden;padding:clamp(30px,4.6vw,72px);min-height:clamp(410px,35vw,490px);display:flex;align-items:center;background:#171522}
-.hero img,.hero:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 29%;z-index:-2}
-.hero:before{content:"";z-index:-1;background:linear-gradient(90deg,#090917f5,#100d21bb 29%,transparent 68%),linear-gradient(0deg,#0706168c,transparent 35%)}
+.hero img,.hero:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 65%;z-index:-2}
+.hero img{left:auto;width:74%}.hero:before{content:"";z-index:-1;background:linear-gradient(90deg,#0d101c 26%,#0d101cc7 34%,transparent 57%),linear-gradient(0deg,#070616a1,transparent 35%,transparent 85%,#090e19aa)}
 .copy{padding-bottom:32px}
 .label{gap:9px;font:bold 12px monospace;text-transform:uppercase;letter-spacing:.14em;color:#ff9875}
 .label svg,.play svg{fill:currentColor;stroke:none;width:17px}
@@ -50,7 +50,7 @@ p{color:#f0eaf1;line-height:1.55;font-size:clamp(16px,1.3vw,19px);max-width:39ch
 .modes [aria-pressed=true]{color:var(--accent);background:#ff805f1f}
 .catalog{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .game{display:block;border-radius:17px}
-.game img{display:block;width:100%;aspect-ratio:1.86;object-fit:cover;border-radius:16px}
+.game img{display:block;width:100%;aspect-ratio:1.6;object-fit:cover;border-radius:16px}
 .info{padding:17px 3px}
 h3{font-size:23px;letter-spacing:-.04em;margin-bottom:6px}
 small{font-size:14px;color:#b5b3c2}
@@ -62,7 +62,7 @@ small{font-size:14px;color:#b5b3c2}
 .list .info{flex:1}
 @media(max-width:850px){
 .catalog{gap:15px}
-.hero:before{background:linear-gradient(90deg,#090917f5,#100d21ac 48%,transparent 90%)}
+.hero:before{background:linear-gradient(90deg,#0d101c 26%,#0d101cc9 42%,transparent 63%)}
 p{max-width:32ch}
 h3{font-size:20px}
 .arrow{width:34px;height:34px}
@@ -74,9 +74,9 @@ header{height:78px}
 h1{font-size:18px}
 h1 span{display:block}
 .shuffle{font-size:13px;padding:11px;gap:6px}
-.hero{min-height:455px;padding:0 22px 76px;align-items:end;border-radius:18px}
-.hero img{height:70%;object-position:74% center}
-.hero:before{background:linear-gradient(0deg,#100d20 32%,#100d20d9 44%,transparent 77%)}
+.hero{min-height:455px;padding:0 22px 28px;align-items:end;border-radius:18px}
+.hero img{width:100%;height:54%;object-position:center 83%}
+.hero:before{background:linear-gradient(0deg,#100d20 46%,#100d2099 51%,transparent 58%)}
 .copy{padding:0}
 .hero h2{font-size:clamp(38px,11vw,56px);margin:9px 0}
 p{font-size:15px;max-width:39ch}
@@ -104,7 +104,7 @@ p{font-size:15px;max-width:39ch}
 </header>
 <main>
 <section class="hero" aria-label="Featured games">
-<img src="blackwater.webp" alt="" fetchpriority="high">
+<img src="blackwater.jpg" alt="" fetchpriority="high">
 <div class="copy">
 <div class="label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 0 3.6 7.6L24 9l-6 6 1.4 8.5-7.4-4-7.4 4L6 15 0 9l8.4-1.4Z"/></svg>Featured game</div>
 <div aria-live="polite" aria-atomic="true"><h2>Blackwater</h2><p>Steer Kestrel through the storm. Follow the buoy lights past the reefs to Palm Cay.</p></div>
@@ -124,7 +124,7 @@ p{font-size:15px;max-width:39ch}
 </div></div>
 <div class="catalog">
 <a class="game" href="https://yujiro-haaland.github.io/blackwater/" target="_blank" rel="noopener" data-description="Steer Kestrel through the storm. Follow the buoy lights past the reefs to Palm Cay.">
-<img src="blackwater.webp" alt=""><div class="info"><div><h3>Blackwater</h3><small>Boating simulation</small></div></div></a>
+<img src="blackwater.jpg" alt=""><div class="info"><div><h3>Blackwater</h3><small>Boating simulation</small></div></div></a>
 </div>
 </section>
 </main>
