@@ -48,7 +48,7 @@ p{color:#f0eaf1;line-height:1.55;font-size:clamp(16px,1.3vw,19px);max-width:39ch
 .modes{border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px}
 .modes button{width:38px;height:33px;border-radius:8px;color:#a6a4b2}
 .modes [aria-pressed=true]{color:var(--accent);background:#ff805f1f}
-.catalog{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.catalog{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
 .game{display:block;border-radius:17px}
 .game img{display:block;width:100%;aspect-ratio:1.6;object-fit:cover;border-radius:16px}
 .info{padding:17px 3px}
@@ -74,13 +74,13 @@ header{height:78px}
 h1{font-size:18px}
 h1 span{display:block}
 .shuffle{font-size:13px;padding:11px;gap:6px}
-.hero{min-height:455px;padding:0 22px 28px;align-items:end;border-radius:18px}
-.hero img{width:100%;height:54%;object-position:center 83%}
-.hero:before{background:linear-gradient(0deg,#100d20 46%,#100d2099 51%,transparent 58%)}
+.hero{min-height:498px;padding:0 22px 72px;align-items:end;border-radius:18px}
+.hero img{width:100%;height:50%;object-position:center 70%}
+.hero:before{background:linear-gradient(0deg,#100d20 50%,#100d2099 55%,transparent 62%)}
 .copy{padding:0}
 .hero h2{font-size:clamp(38px,11vw,56px);margin:9px 0}
 p{font-size:15px;max-width:39ch}
-.play{padding:13px 22px;margin-top:18px}
+.play{padding:13px 16px;margin-top:18px;font-size:14px}
 .controls,.dots{bottom:16px}
 .controls{right:18px}
 .catalog{grid-template-columns:1fr}
@@ -108,7 +108,7 @@ p{font-size:15px;max-width:39ch}
 <div class="copy">
 <div class="label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 0 3.6 7.6L24 9l-6 6 1.4 8.5-7.4-4-7.4 4L6 15 0 9l8.4-1.4Z"/></svg>Featured game</div>
 <div aria-live="polite" aria-atomic="true"><h2>Blackwater</h2><p>Steer Kestrel through the storm. Follow the buoy lights past the reefs to Palm Cay.</p></div>
-<a class="play" href="https://yujiro-haaland.github.io/blackwater/" target="_blank" rel="noopener"><svg viewBox="0 0 18 20" aria-hidden="true"><path d="M2 3Q2 0 5 2L17 9Q18 10 17 11L5 18Q2 20 2 17Z"/></svg>Play now</a>
+<a class="play" href="https://yujiro-haaland.github.io/blackwater/" target="_blank" rel="noopener"><svg viewBox="0 0 18 20" aria-hidden="true"><path d="M2 3Q2 0 5 2L17 9Q18 10 17 11L5 18Q2 20 2 17Z"/></svg><span>Play now</span></a>
 </div>
 <div class="dots"></div>
 <div class="controls">
@@ -125,6 +125,8 @@ p{font-size:15px;max-width:39ch}
 <div class="catalog">
 <a class="game" href="https://yujiro-haaland.github.io/blackwater/" target="_blank" rel="noopener" data-description="Steer Kestrel through the storm. Follow the buoy lights past the reefs to Palm Cay.">
 <img src="blackwater.jpg" alt=""><div class="info"><div><h3>Blackwater</h3><small>Boating simulation</small></div></div></a>
+<a class="game" href="/rihla/" target="_blank" rel="noopener" data-description="Ride out from the oasis and find three map fragments to unlock the Lost City." data-play="Play on desktop">
+<img src="rihla.jpg" alt=""><div class="info"><div><h3>Rihla</h3><small>Desert survival · Keyboard required</small></div></div></a>
 </div>
 </section>
 </main>
@@ -151,6 +153,7 @@ function show(index) {
   find('.copy h2').textContent = game.querySelector('h3').textContent;
   find('.copy p').textContent = game.dataset.description;
   find('.play').href = game.href;
+  find('.play span').textContent = game.dataset.play || 'Play now';
   dots.forEach((dot,i) => dot.setAttribute('aria-current', i === current));
 }
 show(0);
